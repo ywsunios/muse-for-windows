@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Muse for Windows — 操控控制台</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="console-shell">
+    <header class="console-header">
+      <div class="title-block">
+        <h1>Muse for Windows · 操控控制台</h1>
+        <p class="subtitle">单账号模式 · 本机操控代理与中转配置（不读对话、不碰账号密码）</p>
+      </div>
+      <div class="header-actions">
+        <button id="openMuseBtn" class="btn-primary">打开 Muse 网页</button>
+        <button id="reloadMuseBtn" title="重新加载 muse.ai 页面以同步最新对话">刷新 Muse</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <span class="card-title">操控通道状态与开关</span>
+        <span id="statusPill" class="agent-status">加载中…</span>
+      </div>
+      <div id="statusDetail" class="hint-text">正在读取本机代理状态…</div>
+
+      <div class="control-bar">
+        <button id="toggleAgentBtn">启动操控代理</button>
+        <label class="toggle" title="开：关掉 Muse 窗口后缩到托盘，代理继续在线；关：关窗彻底退出并断开代理">
+          <input type="checkbox" id="trayResident" checked /> 托盘常驻（关窗口不退出）
+        </label>
+        <label class="toggle" title="开机后自动在后台启动 Muse 操控代理">
+          <input type="checkbox" id="autostart" /> 开机自启
+        </label>
+      </div>
+      <div id="statusFeedback" class="feedback-text"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Cloudflare 中转配置</div>
+      <label class="field-label" for="relayUrlInput">中转地址（Cloudflare Worker URL）</label>
+      <input
+        id="relayUrlInput"
+        type="text"
+        class="text-input"
+        placeholder="例如 wss://muse-control-relay.<子域名>.workers.dev"
+        spellcheck="false"
+        autocomplete="off"
+      />
+
+      <label class="field-label" for="relayKeyInput">中转秘钥（RELAY_KEY）</label>
+      <input
+        id="relayKeyInput"
+        type="password"
+        class="text-input"
+        placeholder="留空则保持当前已加密存储的秘钥"
+        spellcheck="false"
+        autocomplete="off"
+      />
+      <div id="relayKeyHint" class="hint-text">状态：未检查</div>
+
+      <div class="btn-row">
+        <button id="saveRelayBtn" class="btn-primary">保存并重连</button>
+        <span id="saveRelayFeedback" class="feedback-text"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <span class="card-title">配对令牌（供云端 Muse 联调）</span>
+        <span id="sessionTokenHint" class="mono-badge">…</span>
+      </div>
+      <p class="hint-text">
+        本机使用 Windows DPAPI 加密保存令牌，重装或升级不会泄漏。向云端 Muse 提供完整配对令牌（格式 <code>&lt;RELAY_KEY&gt;.&lt;session_token&gt;</code>）。
+      </p>
+
+      <div class="token-box" id="revealedTokenBox" hidden>
+        <input id="revealedTokenInput" type="text" class="text-input mono" readonly />
+      </div>
+
+      <div class="btn-row">
+        <button id="toggleRevealBtn">显示完整令牌</button>
+        <button id="copyTokenBtn">复制配对令牌</button>
+        <button id="rotateTokenBtn" class="btn-danger">重置令牌</button>
+        <button id="confirmRotateBtn" class="btn-danger" hidden>确认重置（旧令牌立即失效）</button>
+        <button id="cancelRotateBtn" hidden>取消</button>
+      </div>
+      <div id="tokenFeedback" class="feedback-text"></div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <span class="card-title">本机审计日志</span>
+        <button id="openAuditLogBtn">打开日志文件</button>
+      </div>
+      <div id="auditLogPath" class="hint-text mono selectable"></div>
+      <div class="hint-text">每条操控指令仅记录时间、指令类型与脱敏目标，绝不记录聊天正文与输入内容。</div>
+    </section>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
