@@ -1,0 +1,31 @@
+# Rust / Tauri 构建产物
+target/
+src-tauri/target/
+src-tauri/gen/
+**/target/
+
+# Node / Cloudflare
+node_modules/
+.wrangler/
+.dev.vars
+
+# Python
+.venv/
+__pycache__/
+
+# 打包产物与日志
+*.zip
+*.exe
+*.msi
+build-log.txt
+
+# 本地状态与密钥（绝不进仓库）
+*.token
+.relay-key
+.pairing-token
+agent-token.txt
+settings.json
+*.dpapi
+agent-audit.log
+
+.DS_Store
