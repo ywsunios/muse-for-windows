@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "仅本地操控控制台窗口（control）可调用本地 IPC 命令；远程 muse.ai 窗口（muse）不授予任何本地 IPC 权限。",
+  "identifier": "default",
+  "permissions": [
+    "core:default"
+  ],
+  "windows": [
+    "control"
+  ],
+  "webviews": [
+    "control"
+  ]
+}
