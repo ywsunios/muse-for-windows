@@ -1,0 +1,19 @@
+[package]
+name = "muse-agent-core"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+aes-gcm = "0.10"
+base64 = "0.22"
+futures-util = "0.3"
+getrandom = "0.2"
+hkdf = "0.12"
+http = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2.6"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+tokio-tungstenite = { version = "0.26", features = ["native-tls"] }
+url = "2"
